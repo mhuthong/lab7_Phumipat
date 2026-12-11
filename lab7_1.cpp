@@ -1,28 +1,36 @@
 #include <iostream>
+#include <string>
+
 using namespace std;
 
 int main() {
-    int num;
-    int evenCount = 0;
-    int oddCount = 0;
+    string password;
+    cout << "Create a password: ";
+    cin >> password;
 
-    while (true) {
-        cout << "Enter an integer: ";
-        cin >> num;
+    bool isGood = false;
+    int count7 = 0;
 
-        if (num == 0) {
-            break;
-        }
-
-        if (num % 2 == 0) {
-            evenCount++;
+    for (int i = 0; i < password.length(); i++) {
+        if (password[i] == '7') {
+            count7++;
         } else {
-            oddCount++;
+            if (count7 == 3) {
+                isGood = true;
+            }
+            count7 = 0;
         }
     }
 
-    cout << "#Even numbers = " << evenCount << endl;
-    cout << "#Odd numbers = " << oddCount << endl;
+    if (count7 == 3) {
+        isGood = true;
+    }
+
+    if (isGood) {
+        cout << "Good password." << endl;
+    } else {
+        cout << "Bad password." << endl;
+    }
 
     return 0;
 }
